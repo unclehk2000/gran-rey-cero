@@ -1,0 +1,37 @@
+GRAN REY CERO · RELEASE NOTES (paste into "Release notes" when you update the script)
+────────────────────────────────────────────────────────────────────────
+
+[b]Dec 2026: the Rikugan blend on CPI days[/b]
+
+Every number below is NQ + ES 1-minute, fitted on 2018–24 and scored once on 2025–26. A piece stayed in only if it held in both periods. The study and its code: github.com/unclehk2000/hueco-mundo-research
+
+[b]█ SIZED BY RIKUGAN'S R[/b]
+• The model candle and the event clock are now sized by Rikugan's implied range instead of ADR20, and the VIX factor is gone. R = c × the prior VIX9D close ÷ 100 ÷ √252 × the 18:00 open (c: NQ 1.55, ES 1.12, RTY 1.72, YM 1.13), times the day's multiplier.
+• Multipliers (median session range on those days ÷ all days): [b]CPI ×1.14[/b] (×1.08 in 2025–26), other days ×0.97.
+• On 2025–26 event days, R × the multiplier missed by 0.18–0.32 (mean absolute log error) against 0.23–0.43 for ADR20 × the event's median. Adding ADR20 to VIX9D did not help.
+• New setting [b]Size by Rikugan R[/b] (on). It needs Day = Trading day (18:00); otherwise, or with it off, the sizing is ADR20 as before.
+• The VIX9D regime adds nothing once ranges are in R: no CPI × regime effect held (VIX9D ≥ 20, above its 1-year median, VIX9D ≥ VIX3M).
+
+[b]█ RELEASE BANDS[/b]
+Completion bands, as Rikugan's: from the range's low up and its high down, at the p25 / p50 / p75 / p90 of that range on CPI days. A band hides once the range passes it.
+• [b]Window 08:30–08:59:[/b] 0.23 / 0.38 / 0.65 / 1.05R. Share of 2025–26 days beyond each (target 75 / 50 / 25 / 10): 95 / 67 / 18 / 5.
+• [b]After the release, 08:30–16:59:[/b] 0.77 / 1.02 / 1.41 / 1.72R; 2025–26: 67 / 39 / 10 / 8.
+• [b]Release bands:[/b] Window + post-release (default), Window only, Post-release only, Off; one colour.
+
+[b]█ RELEASE TAG[/b]
+At the 08:30 bar ([b]Release tag[/b], on):
+• [b]high first / low first · %:[/b] the session's nearer side (since 18:00) and the odds a random walk gives it of going first, d_far ÷ (d_near + d_far). On 2025–26 CPI days these odds beat a flat rate by 20% (Brier). Distance is all they are: release days showed no pull to the nearer side, and the near side of 08:00–08:29 went first [i]less[/i] often than distance implies (61% vs 74% in 2018–24, 72% vs 78% in 2025–26).
+• [b]next band by 17:00 · %:[/b] from the band the session had reached by 08:29, CPI days reached the next Rikugan band more often than normal days at the same minute (+6.0 pt in 2018–24, +4.3 pt in 2025–26). From under 0.61R: 94% against 87% (2018–26).
+• [b]◆ release high / low:[/b] the first bar's far end. On a 1-minute chart the post-release extreme was already in by then on 27% of CPI days in 2018–24 and 33% in 2025–26 (normal days 6% / 4%). 2, 3 and 5-minute charts use their own rates.
+
+[b]█ ZN RESCALE (off by default)[/b]
+• [b]Rescale at +5 min from ZN:[/b] five minutes after the release the post-release bands are scaled by the size of ZN's move. 2025–26 error of the post-release median: 0.324 → 0.261. Needs ZN data (CBOT:ZN1!) on a 1 or 5-minute chart; ZN is requested only with it on.
+
+[b]█ UNDER THE HOOD[/b]
+• 0 errors and 0 warnings on TradingView's compiler (4 Dec 2026).
+• Smaller compile: main body 48,951 → 38,791. Date lookups use binary search.
+• Settings rows line up again after TradingView's October input-alignment change.
+
+[b]What did not make it:[/b] the core-CPI surprise (it widens the day only when VIX9D ≥ 20, and Pine cannot read the consensus), and the move in the first Fibonacci minutes after 08:30 as a guide to the rest of the day (a coin flip at every k).
+
+[i]Historical frequencies, not guarantees. Not financial advice.[/i]
