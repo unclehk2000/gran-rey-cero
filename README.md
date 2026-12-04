@@ -23,11 +23,26 @@ TradingView indicator, Pine Script v6. Open source under the Mozilla Public Lice
 - **The 08:30–09:00 window** is marked with full-height lines and shading: strongest on CPI days, lighter on the day after, faint on other weekdays. A box over the window's high and low is optional (off by default, as the dealing range now covers it).
 - **08:50 line:** a dotted line separates the release push from what follows. The **RTH gap 50%** level is also drawn.
 - **CPI 08:30 candles** (1, 5 or 15 min) are kept and extended right. Each is labelled *wild*, *average* or *quiet*: the top, middle or bottom third of CPI release candles of the same length since 2018, measured against ADR20.
-- **PO3 candles:** two PO3-style candles sit right of price. The daily slot holds the **model candle**: the median CPI-day range in ADR20 units, scaled to today's open. The high/low split follows the median reach above and below the open, and the body runs to the median close. Today's live candle fills it from inside. The weekly slot shows the live week. Chips give each range in points and how much of the model today has filled. *The model is a size reference, not a direction call.*
+- **PO3 candles:** two PO3-style candles sit right of price. The daily slot holds the **model candle**: the median CPI-day range, sized to 1.14 × Rikugan's R (ADR20 with that off; see Rikugan blend). The high/low split follows the median reach above and below the open, and the body runs to the median close. Today's live candle fills it from inside. The weekly slot shows the live week. Chips give each range in points and how much of the model today has filled. *The model is a size reference, not a direction call.*
 
 ## Event clock (indicator pane)
 
-Today's running range from the 18:00 open (or net move) is drawn against CPI days at the same time of day: median path, 25–75% and 10–90% bands, in half-hour steps scaled to today's ADR20. On other days it compares against normal days and shows the next CPI day's path. A **NOW** status reads *Above*, *Inside* or *Below* the middle half.
+Today's running range from the 18:00 open (or net move) is drawn against CPI days at the same time of day: median path, 25–75% and 10–90% bands, in half-hour steps sized to R × the day's multiplier (ADR20 with that off). On other days it compares against normal days and shows the next CPI day's path. A **NOW** status reads *Above*, *Inside* or *Below* the middle half.
+
+## Rikugan blend (Dec 2026)
+
+![Gran Rey Cero, Rikugan blend](images/GranRey_blend_CPI_2018-02-14_mock.png)
+
+*Mock-up on a random high-range CPI day from the tested data (14 Feb 2018, as of 10:30).*
+
+The model candle and the event clock are now sized by Rikugan's implied range: a CPI day's median session ran **1.14R** (2018–24; 1.08R in 2025–26), NQ + ES 1-minute. R = c × the prior VIX9D close ÷ 100 ÷ √252 × the 18:00 open (Rikugan's c: NQ 1.55, ES 1.12, RTY 1.72, YM 1.13). On 2025–26 event days, R × the day's multiplier missed the session range by 0.18–0.32 (mean absolute log error) against 0.23–0.43 for ADR20 × the event's median. It needs Day = Trading day (18:00); other anchors keep ADR20.
+
+- **Release bands:** completion bands, as Rikugan's: from the range's low up and its high down, at its p25 / p50 / p75 / p90 on CPI days. Window 08:30–08:59: 0.23 / 0.38 / 0.65 / 1.05R; then the range since 08:30 to 17:00: 0.77 / 1.02 / 1.41 / 1.72R. In 2025–26, 95 / 67 / 18 / 5% of CPI days went beyond the window bands and 67 / 39 / 10 / 8% beyond the post-release ones (targets 75 / 50 / 25 / 10). A band hides once the range passes it.
+- **Release tag:** the session's nearer side at 08:29 and the odds a random walk gives it of going first, d_far ÷ (d_near + d_far). These beat a flat rate by 20% (Brier) on 2025–26 CPI days; release days showed no pull to the nearer side beyond that. With it, the odds of reaching the next Rikugan band by 17:00 from the band reached at 08:29: **94%** from under 0.61R (other days 87%), 90% from 0.61R (89%), 82% from 0.77R (74%), 2018–26.
+- **◆ release bar:** its far end was already the post-release extreme by the end of the first minute on **27%** of CPI days in 2018–24 and 33% in 2025–26 (normal days 6% / 4%). The first minute did a median 25% of the move to 17:00. On CPI days the far side of the 08:00–08:29 range went first more often than distance implies (61% vs 74% in 2018–24).
+- **ZN rescale** (off by default): five minutes after the release the post-release bands scale by ZN's move, × exp(0.359 × (|move| ÷ 36.1 bp − 0.66)). 2025–26 error of the post-release median: 0.324 → 0.261. ZN is only requested when it is on.
+
+Tested and left out: the move in the first 1–89 minutes does not predict the rest of the day (no slope, sign agreement 43–59%); a big core miss widens the day only when VIX9D ≥ 20, and Pine cannot read the consensus. Full study and code: [hueco-mundo-research](https://github.com/unclehk2000/hueco-mundo-research).
 
 ## Cards
 
