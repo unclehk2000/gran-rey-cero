@@ -84,23 +84,29 @@ txOth   = input.string("nothing to see here folks", "Other days", group = grpS, 
 grpC = "PO3 candles"
 showWk = input.bool(true, "Weekly candle", group = grpC, inline = "c0", display = display.none)
 showCh = input.bool(true, "Chips", group = grpC, display = display.none)
-chSzI  = input.string("Small", "", options = ["Tiny", "Small", "Normal"], group = grpC, inline = "c0", tooltip = "Chips: each candle's range in points. The daily chip adds the model's range and how much of it today has filled.", display = display.none)
+chSzI  = input.string("Small", "", options = ["Tiny", "Small", "Normal"], group = grpC, inline = "c0", active = showCh, tooltip = "Chips: each candle's range in points. The daily chip adds the model's range and how much of it today has filled.", display = display.none)
 offI   = input.int(24, "Offset (bars right of price)", minval = 1, maxval = 100, group = grpC, display = display.none)
 widI   = input.int(0, "Width · gap", minval = 0, maxval = 40, group = grpC, inline = "c1", display = display.none)
 gapI   = input.int(0, "", minval = 0, maxval = 40, group = grpC, inline = "c1", tooltip = "Today's candle width and the gap between the daily and weekly slots, in chart bars. 0 = auto: 8 and 10 on 1–2 minute charts, 6 and 8 up to 5 minutes, 4 and 6 above. The model candle is 6 bars wider than today's candle.", display = display.none)
-pStyI  = input.string("ICT (green / black)", "Colours", options = ["ICT (green / black)", "Up / down (see-through)", "Custom"], group = grpC, tooltip = "As Hadō 99's candles. ICT: green up bodies, black down bodies, black borders and wicks, as on ICT's charts (white instead of black on a dark chart). Up / down: see-through green and red bodies. Custom: the six colours below.", display = display.none)
-pBdU   = input.color(#a5d6a7, "Body", group = grpC, inline = "c2", display = display.none)
-pBdD   = input.color(#2e2e2e, "", group = grpC, inline = "c2", display = display.none)
-pBrU   = input.color(#2e2e2e, "Border", group = grpC, inline = "c3", display = display.none)
-pBrD   = input.color(#2e2e2e, "", group = grpC, inline = "c3", display = display.none)
-pWkU   = input.color(#2e2e2e, "Wick", group = grpC, inline = "c4", display = display.none)
-pWkD   = input.color(#2e2e2e, "", group = grpC, inline = "c4", display = display.none)
+pStyI  = input.string("Model (up / down)", "Colours", options = ["Model (up / down)", "ICT (green / black)", "Custom"], group = grpC, tooltip = "As Hadō 99's candles. Model: see-through green up and red down bodies. ICT: green up bodies, black down bodies, black borders and wicks, as on ICT's charts (white instead of black on a dark chart). Custom: the six colours below, up then down.", display = display.none)
+bool pCu = pStyI == "Custom"
+pBdU   = input.color(#a5d6a7, "Body", group = grpC, inline = "c2", active = pCu, display = display.none)
+pBdD   = input.color(#2e2e2e, "", group = grpC, inline = "c2", active = pCu, display = display.none)
+pBrU   = input.color(#2e2e2e, "Border", group = grpC, inline = "c3", active = pCu, display = display.none)
+pBrD   = input.color(#2e2e2e, "", group = grpC, inline = "c3", active = pCu, display = display.none)
+pWkU   = input.color(#2e2e2e, "Wick", group = grpC, inline = "c4", active = pCu, display = display.none)
+pWkD   = input.color(#2e2e2e, "", group = grpC, inline = "c4", active = pCu, display = display.none)
 pWkW   = input.int(1, "Wick width", minval = 1, maxval = 4, group = grpC, display = display.none)
-cGh    = input.color(#e53935, "Model candle", group = grpC, display = display.none)
-pCdI   = input.bool(true, "Countdown", group = grpC, tooltip = "Countdown: the time left in today's and this week's candle, in their chips (over the candles with the chips off). Forming candle dashed: today's and this week's candles get a dashed border while they form.", display = display.none)
-pLivI  = input.bool(true, "Forming candle dashed", group = grpC, display = display.none)
+cGh    = input.color(#e53935, "Model candle", group = grpC, active = showGh, display = display.none)
+pStmI  = input.bool(true, "Times", group = grpC, tooltip = "Under each candle: its day (today's) and the date its week opened (this week's).", display = display.none)
+pCdI   = input.bool(true, "Countdown", group = grpC, tooltip = "The time left in today's and this week's candle, in their chips (over the candles with the chips off).", display = display.none)
+pLivI  = input.bool(true, "Forming candle dashed", group = grpC, tooltip = "Today's and this week's candles get a dashed border while they form.", display = display.none)
+pHLI   = input.bool(false, "Last closed candle's high / low", group = grpC, inline = "ph", tooltip = "Lines from where the prior day and the prior week made their high and low, out to today's and this week's candle: the levels the forming candle has to sweep.", display = display.none)
+pHLC   = input.color(color.new(#787b86, 30), "", group = grpC, inline = "ph", active = pHLI, display = display.none)
+pSepI  = input.bool(false, "Separators on the chart", group = grpC, inline = "ps", tooltip = "A vertical line where today's and this week's candle opened.", display = display.none)
+pSepC  = input.color(color.new(#787b86, 55), "", group = grpC, inline = "ps", active = pSepI, display = display.none)
 showPx = input.bool(true, "Prices", group = grpC, inline = "c6", display = display.none)
-pxSzI  = input.string("Small", "", options = ["Tiny", "Small", "Normal"], group = grpC, inline = "c6", display = display.none)
+pxSzI  = input.string("Small", "", options = ["Tiny", "Small", "Normal"], group = grpC, inline = "c6", active = showPx, display = display.none)
 showLv = input.bool(true, "Today's open / high / low lines", group = grpC, display = display.none)
 
 grpK = "Event clock (indicator pane)"
@@ -301,7 +307,7 @@ cHot  = dark ? #ff8a65 : #d84315
 // PO3 candle colours, as Hadō 99: part 0 body, 1 border, 2 wick. ICT's black turns white on a dark chart background.
 fgP   = txC ? txtCh : bgLum < 128 ? #d1d4dc : #131722
 pCol(bool up, int part) =>
-    pStyI == "Custom" ? (part == 0 ? (up ? pBdU : pBdD) : part == 1 ? (up ? pBrU : pBrD) : (up ? pWkU : pWkD)) : pStyI == "ICT (green / black)" ? (part == 0 and up ? #a5d6a7 : fgP) : color.new(up ? #26a69a : #ef5350, part == 0 ? 70 : 30)
+    pCu ? (part == 0 ? (up ? pBdU : pBdD) : part == 1 ? (up ? pBrU : pBrD) : (up ? pWkU : pWkD)) : pStyI == "ICT (green / black)" ? (part == 0 and up ? #a5d6a7 : fgP) : color.new(up ? #26a69a : #ef5350, part == 0 ? 70 : 30)
 // candle width and the gap between the daily and weekly slots (0 = auto, by chart timeframe)
 int tfSecP = timeframe.in_seconds()
 int pW = widI > 0 ? widI : tfSecP <= 120 ? 8 : tfSecP <= 300 ? 6 : 4
@@ -495,7 +501,7 @@ ADR := AN == 0 and not na(adrD) ? adrD : ADR
 // · the daily VIX, DXY ATR and 10Y values go through done(): today's daily value is used only once its session has closed
 //   (time_close ≤ the chart bar's time), otherwise the prior day's.
 float dx4 = request.security(dxySym, "W", close[1] / close[5] - 1, lookahead = barmerge.lookahead_on, ignore_invalid_symbol = true)
-[wO, wH, wL, wC] = request.security(syminfo.tickerid, "W", [open, high, low, close], lookahead = barmerge.lookahead_on)
+[wO, wH, wL, wC, pwH, pwL] = request.security(syminfo.tickerid, "W", [open, high, low, close, high[1], low[1]], lookahead = barmerge.lookahead_on)
 float dxL = request.security(dxySym, timeframe.isintraday ? timeframe.period : "D", close, ignore_invalid_symbol = true)
 // completed daily values: a daily bar counts once its session has closed, so evening bars already see that day's close
 done(float v0, float v1, int tc) => not na(tc) and tc <= time ? v0 : v1
@@ -549,7 +555,19 @@ max_bars_back(time, 5000)
 var int   dK = na
 var int   pK = na
 var int   dT = 6
+var float pdH = na
+var float pdL = na
+var int   dBH = na
+var int   dBL = na
+var int   pdBH = na
+var int   pdBL = na
 if dSt
+    pdH  := dH
+    pdL  := dL
+    pdBH := dBH
+    pdBL := dBL
+    dBH  := bar_index
+    dBL  := bar_index
     pK := dK
     dK := key
     dO := open
@@ -558,10 +576,40 @@ if dSt
     dX := bar_index
     dT := dayType(key, pK)
 else if iwin and not na(dO)
+    if high > dH
+        dBH := bar_index
+    if low < dL
+        dBL := bar_index
     dH := math.max(dH, high)
     dL := math.min(dL, low)
 if iwin and not na(dO)
     dC := close
+// the CME week (Sunday 18:00): its first bar, its open time, and where its high and low were made
+bool wkSt = timeframe.change("W")
+var int   wX  = na
+var int   wT0 = na
+var float wTH = na
+var float wTL = na
+var int   wBH = na
+var int   wBL = na
+var int   pwBH = na
+var int   pwBL = na
+if wkSt
+    pwBH := na(wX) ? na : wBH
+    pwBL := na(wX) ? na : wBL
+    wX  := bar_index
+    wT0 := time
+    wTH := high
+    wTL := low
+    wBH := bar_index
+    wBL := bar_index
+else if not na(wX)
+    if high > wTH
+        wTH := high
+        wBH := bar_index
+    if low < wTL
+        wTL := low
+        wBL := bar_index
 
 // trading-day (18:00) and RTH trackers for the model levels and the clock
 int  tdK   = anchorKey(0, time)
@@ -1122,8 +1170,8 @@ var array<box>   RB  = array.new<box>()
 var array<line>  RL  = array.new<line>()
 var array<label> RT  = array.new<label>()
 var array<box>   LVB = array.new<box>()          // 0 today, 1 this week
-var array<line>  LVL = array.new<line>()         // 0–1 today's wicks, 2–3 the week's, 4–6 today's open / high / low lines
-var array<label> LVT = array.new<label>()        // 0–1 today's high / low prices, 2–3 the week's, 4–5 chips, 6–7 countdowns
+var array<line>  LVL = array.new<line>()         // 0–1 today's wicks, 2–3 the week's, 4–6 today's open / high / low lines, 7–10 prior day / week high / low, 11–12 separators
+var array<label> LVT = array.new<label>()        // 0–1 today's high / low prices, 2–3 the week's, 4–5 chips, 6–7 countdowns, 8–9 times, 10–13 prior high / low
 var string sKeyP = ""
 clearRight() =>
     for b in RB
@@ -1141,9 +1189,9 @@ lvInit() =>
     if LVB.size() == 0
         for i = 0 to 1
             LVB.push(box.new(bar_index, close, bar_index, close, border_color = #00000000, bgcolor = #00000000, force_overlay = true))
-        for i = 0 to 6
+        for i = 0 to 12
             LVL.push(line.new(bar_index, close, bar_index, close, color = #00000000, force_overlay = true))
-        for i = 0 to 7
+        for i = 0 to 13
             LVT.push(label.new(bar_index, close, "", color = #00000000, textcolor = #00000000, force_overlay = true))
 lvHide() =>
     for b in LVB
@@ -1184,6 +1232,14 @@ putLine(int i, int x1, int x2, float y, color c) =>
     ln.set_xy2(x2, y)
     ln.set_color(c)
     ln.set_style(line.style_dotted)
+// a separator: a dotted vertical line through the whole pane where a candle opened
+putSep(int i, int x) =>
+    line ln = LVL.get(i)
+    ln.set_xy1(x, low)
+    ln.set_xy2(x, high)
+    ln.set_extend(extend.both)
+    ln.set_color(pSepC)
+    ln.set_style(line.style_dotted)
 putText(int i, int x, float y, string tx, color fg, color bg, string st, string sz, string tip, bool mono) =>
     label t = LVT.get(i)
     t.set_xy(x, y)
@@ -1195,6 +1251,14 @@ putText(int i, int x, float y, string tx, color fg, color bg, string st, string 
     t.set_tooltip(tip)
     t.set_text_font_family(mono ? font.family_monospace : font.family_default)
     t.set_textalign(text.align_left)
+// the last closed candle's high and low: from where each was made (inside the drawing buffer) out to the candle
+putHL(int i, int bH, int bL, int x0f, int xEnd, float h, float l, string nm) =>
+    if not na(h) and not na(l) and not na(x0f)
+        int cap = bar_index - 4900
+        putLine(7 + i, math.max(nz(bH, x0f), cap), xEnd, h, pHLC)
+        putLine(8 + i, math.max(nz(bL, x0f), cap), xEnd, l, pHLC)
+        putText(10 + i, xEnd, h, nm + " H " + pf(h), pHLC, #00000000, label.style_label_left, size.tiny, "", false)
+        putText(11 + i, xEnd, l, nm + " L " + pf(l), pHLC, #00000000, label.style_label_left, size.tiny, "", false)
 // time left in a candle: "2d 4h", "6h 12m", "14m"; "closed" once it has
 leftTx(int ms) =>
     int sc = int(ms / 1000)
@@ -1533,6 +1597,7 @@ if barstate.islast
 if barstate.islast
     lvInit()
     lvHide()
+    int xE = showWk and not na(wO) ? xw + pW + 1 : xd + gw + 1   // the candles' right edge: prior high / low lines end here
     if hasD
         putCandle(0, xd + 3, pW, dO, dH, dL, dC)
         if showPx
@@ -1542,11 +1607,23 @@ if barstate.islast
             putLine(4, x0, xd, dO, color.new(#787b86, 30))
             putLine(5, x0, xd, dH, color.new(#787b86, 50))
             putLine(6, x0, xd, dL, color.new(#787b86, 50))
+        if pStmI
+            putText(8, xc, shM ? math.min(nz(dL, mL), mL) : dL, str.format_time(keyTime(dK), "EEE", TZ), cSub, #00000000, label.style_label_up, size.tiny, "", false)
+        if pHLI
+            putHL(0, pdBH, pdBL, x0, xE, pdH, pdL, "1D")
+        if pSepI and not na(x0)
+            putSep(11, x0)
     if showWk and not na(wO)
         putCandle(1, xw, pW, wO, wH, wL, wC)
         if showPx
             putText(2, xw + pW, wH, pf(wH), cSub, #00000000, label.style_label_left, pxSz, "", false)
             putText(3, xw + pW, wL, pf(wL), cSub, #00000000, label.style_label_left, pxSz, "", false)
+        if pStmI and not na(wT0)
+            putText(9, xw + int(pW / 2), wL, str.format_time(wT0 + 6 * 3600000, "dd MMM", TZ), cSub, #00000000, label.style_label_up, size.tiny, "", false)
+        if pHLI
+            putHL(2, pwBH, pwBL, wX, xE, pwH, pwL, "1W")
+        if pSepI and not na(wX)
+            putSep(12, math.max(wX, bar_index - 4900))
 _islast_2() =>
     int   nowT = barstate.isrealtime ? timenow : time_close
     int   dEnd = AN == 2 ? timestamp(TZ, year(nowT, TZ), month(nowT, TZ), dayofmonth(nowT, TZ), 16, 15) : dCloseT
@@ -1560,7 +1637,7 @@ _islast_2() =>
         string dTip = hasS ? typeShort(mTy) + " days (" + str.tostring(sv(mTy, 0), "0") + " since 2018): median range " + x2(sv(mTy, 10)) + " ADR20 (middle half " + x2(sv(mTy, 9)) + "–" + x2(sv(mTy, 11)) + "), normal days " + x2(sv(6, 10)) + ". Split above / below the open in the ratio of the median reaches (" + x2(sv(mTy, 3)) + " up, " + x2(sv(mTy, 6)) + " down); the body runs to the median close (" + (sv(mTy, 8) >= 0 ? "+" : "") + x2(sv(mTy, 8)) + "), and " + p0(sv(mTy, 1)) + " of these days closed up. ADR20 = " + pf(a * O) + " pts." + (vFac != 1.0 ? " Sized by Rikugan's R instead: " + pf(mR) + " pts = ×" + str.tostring(rbMult(mTy), "0.00") + " × R (" + pf(rbR) + ")." : "") + (pNow ? "" : "\nNo " + typeShort(mTy) + " today: this is the next one's model at today's ADR, around today's candle. A size reference, not a forecast.") : "Needs 15+ days of history for ADR20."
         putText(4, xc, yD, dHd + "\n" + dR + (dM == "" ? "" : "\n" + dM), cTx, cBg, label.style_label_down, chSz, dTip, true)
         if showWk and not na(wO)
-            putText(5, xw + int(pW / 2), wL, "1W" + cdW + "\nrange " + pf(wH - wL), cTx, cBg, label.style_label_up, chSz, "This week so far (CME week, Sunday 18:00 open), in points.", true)
+            putText(5, xw + int(pW / 2), wH, "1W" + cdW + "\nrange " + pf(wH - wL), cTx, cBg, label.style_label_down, chSz, "This week so far (CME week, Sunday 18:00 open), in points.", true)
     else if pCdI
         putText(6, xc, yD, (AN == 0 ? "1D" : AN == 1 ? "1D 00:00" : "1D RTH") + cdD, fgP, #00000000, label.style_label_down, size.tiny, "Time left in today's candle.", false)
         if showWk and not na(wO)
