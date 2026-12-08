@@ -10,6 +10,8 @@ TradingView indicator, Pine Script v6. Open source under the Mozilla Public Lice
 
 **Gran Rey Cero** maps US CPI release days (08:30 ET) on Nasdaq and S&P futures. It draws the structure the release trades into, sizes a typical CPI day against today's open, tracks the day live against past CPI days, and shows a short list of statistics. Every statistic was tested on 2018–24 and held again on 2025–26. *It is a map of how CPI days usually behave, not a signal generator.*
 
+> Also runs as a module of **[Hueco Mundo](https://github.com/unclehk2000/hueco-mundo)**, the macro event terminal that puts Desgarrón, Gran Rey Cero, Vizard and Hollow on one TradingView chart (Dec 2026).
+
 ## What it draws on price
 
 - **Pre-CPI range (07:30–08:29):** stage 1, drawn live from 07:30. It stops at the bar where the release first takes one of its sides, marked **1st sweep**. On NQ the day's bigger move from 08:30 went that way on **70%** of CPI days vs 56% of normal days (2018–24 70%, 2025–26 71%). **Yesterday's RTH close** (16:14 bar) is drawn as the reference for the gap.
@@ -23,7 +25,7 @@ TradingView indicator, Pine Script v6. Open source under the Mozilla Public Lice
 - **The 08:30–09:00 window** is marked with full-height lines and shading: strongest on CPI days, lighter on the day after, faint on other weekdays. A box over the window's high and low is optional (off by default, as the dealing range now covers it).
 - **08:50 line:** a dotted line separates the release push from what follows. The **RTH gap 50%** level is also drawn.
 - **CPI 08:30 candles** (1, 5 or 15 min) are kept and extended right. Each is labelled *wild*, *average* or *quiet*: the top, middle or bottom third of CPI release candles of the same length since 2018, measured against ADR20.
-- **PO3 candles:** two PO3-style candles sit right of price. The daily slot holds the **model candle**: the median CPI-day range, sized to 1.14 × Rikugan's R (ADR20 with that off; see Rikugan blend). The high/low split follows the median reach above and below the open, and the body runs to the median close. Today's live candle fills it from inside. The weekly slot shows the live week. Chips give each range in points and how much of the model today has filled. *The model is a size reference, not a direction call.*
+- **PO3 candles:** two PO3-style candles sit right of price. The daily slot holds the **model candle**: the median CPI-day range, sized to 1.14 × Rikugan's R (ADR20 with that off; see Rikugan blend). The high/low split follows the median reach above and below the open, and the body runs to the median close. Today's live candle fills it from inside. The weekly slot shows the live week. Chips give each range in points and how much of the model today has filled. The candles follow Hadō 99's conventions: colours *Model*, *ICT (green / black)* or *Custom*; each candle's day or week-open date under it, its name and countdown over it; the forming candle dashed; and, optionally, the last closed day's and week's high / low and separators where today's and this week's candles opened. *The model is a size reference, not a direction call.*
 
 ## Event clock (indicator pane)
 

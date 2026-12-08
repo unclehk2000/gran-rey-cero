@@ -1,6 +1,17 @@
 GRAN REY CERO · RELEASE NOTES (paste into "Release notes" when you update the script)
 ────────────────────────────────────────────────────────────────────────
 
+[b]Dec 2026 (2): PO3 candles on Hadō 99's conventions[/b]
+The daily and weekly PO3 candles now look and read like the candles in my other indicators.
+• [b]Colours:[/b] Model (see-through green up, red down), ICT (green / black) or Custom (body, border and wick, up and down).
+• [b]Times[/b] under each candle (today's day, the date this week opened), with the name and countdown over it.
+• [b]Forming candle dashed[/b] while today's and this week's candles form.
+• Optional: the [b]last closed candle's high / low[/b] (prior day and prior week, drawn out to the forming candle: the levels it has to sweep) and [b]separators[/b] where today's and this week's candles opened.
+• Settings that don't apply are greyed out. The date lists are packed, so the script stays inside TradingView's token limit.
+
+[i]Historical frequencies, not guarantees. Not financial advice.[/i]
+
+
 [b]Dec 2026: the Rikugan blend on CPI days[/b]
 
 Every number below is NQ + ES 1-minute, fitted on 2018–24 and scored once on 2025–26. A piece stayed in only if it held in both periods. The study and its code: github.com/unclehk2000/hueco-mundo-research
